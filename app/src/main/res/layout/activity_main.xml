@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#F4F7FA" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Circle Search" android:textColor="#101820" android:textSize="28sp"
+            android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="Select anything on your screen to search or understand it."
+            android:textColor="#526273"/>
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="22dp" app:cardCornerRadius="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Permissions" android:textColor="#101820" android:textSize="18sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/overlayPermissionStatus" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:text="Checking overlay permission…" android:textColor="#526273"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/grantOverlayButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:text="Grant Display Over Other Apps"/>
+                <TextView android:id="@+id/projectionInfo" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:text="Screen-capture consent is requested when you tap the floating button."
+                    android:textColor="#526273" android:textSize="12sp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp" app:cardCornerRadius="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Search mode" android:textColor="#101820" android:textSize="18sp" android:textStyle="bold"/>
+                <RadioGroup android:id="@+id/modeGroup" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical">
+                    <RadioButton android:id="@+id/googleMode" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:checked="true"
+                        android:text="Google Visual Search (No API Key)"/>
+                    <RadioButton android:id="@+id/aiMode" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="AI Vision Overlay Card (Requires API Key)"/>
+                </RadioGroup>
+                <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="API Base URL">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/apiBaseUrl"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="textUri" android:text="https://openrouter.ai/api/v1/chat/completions"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="API Key"
+                    app:endIconMode="password_toggle">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/apiKey"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="textPassword"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="Model Name">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/modelName"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="google/gemini-2.5-flash"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.button.MaterialButton android:id="@+id/saveSettingsButton"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:text="Save Settings"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.button.MaterialButton android:id="@+id/startStopButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="22dp" android:padding="14dp"
+            android:text="Start Floating Circle Button" android:textAllCaps="false"/>
+        <TextView android:id="@+id/statusText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            android:gravity="center" android:text="Overlay service stopped" android:textColor="#526273"/>
+    </LinearLayout>
+</ScrollView>
