@@ -28,7 +28,7 @@ jobs:
           fi
           chmod +x gradlew
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses || true
       - name: Build debug APK
